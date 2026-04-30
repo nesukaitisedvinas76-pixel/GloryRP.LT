@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /panelis/
+
+Sitemap: https://gloryrp.lt/sitemap.xml
