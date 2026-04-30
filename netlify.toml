@@ -1,14 +1,43 @@
 [build]
   publish = "."
 
+# Friendly URL for the shop
 [[redirects]]
   from = "/parduotuve"
   to = "/parduotuve.html"
   status = 200
 
+# Legacy English path
 [[redirects]]
   from = "/shop"
   to = "/parduotuve.html"
+  status = 301
+
+# Legacy panel paths now route to the shop
+[[redirects]]
+  from = "/panelis/parduotuve/*"
+  to = "/parduotuve.html"
+  status = 301
+
+[[redirects]]
+  from = "/panelis"
+  to = "/parduotuve.html"
+  status = 301
+
+# Soft redirects for sections that live as anchors on the home page
+[[redirects]]
+  from = "/apie-mus"
+  to = "/#apie-mus"
+  status = 301
+
+[[redirects]]
+  from = "/renginiai"
+  to = "/#renginiai"
+  status = 301
+
+[[redirects]]
+  from = "/zinynas"
+  to = "/#zinynas"
   status = 301
 
 [[headers]]

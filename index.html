@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GloryRP.LT – Didžiausias FiveM Roleplay Serveris Lietuvoje</title>
+<meta name="description" content="GloryRP.LT – populiariausias FiveM roleplay serveris Lietuvoje. Unikalūs scriptai, draugiška bendruomenė, parduotuvė ir 24/7 administracija. Prisijunk dabar!">
+<meta name="keywords" content="GloryRP, GloryRP.LT, FiveM Lietuva, FiveM serveris, GTA V roleplay, FiveM RP, lietuviškas FiveM, FiveM parduotuvė, GloryRP shop">
+<meta name="author" content="GloryRP.LT">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#080c18">
+<meta name="geo.region" content="LT">
+<meta name="geo.placename" content="Lietuva">
+<meta name="language" content="Lithuanian">
+<meta http-equiv="content-language" content="lt">
+
+<link rel="canonical" href="https://gloryrp.lt/">
+<link rel="alternate" hreflang="lt" href="https://gloryrp.lt/">
+<link rel="alternate" hreflang="x-default" href="https://gloryrp.lt/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="lt_LT">
+<meta property="og:site_name" content="GloryRP.LT">
+<meta property="og:title" content="GloryRP.LT – Didžiausias FiveM Serveris Lietuvoje">
+<meta property="og:description" content="Prisijunk prie didžiausios Lietuvos FiveM roleplay bendruomenės. Unikalūs scriptai, renginiai, draugiški žaidėjai.">
+<meta property="og:url" content="https://gloryrp.lt/">
+<meta property="og:image" content="https://gloryrp.lt/og-home.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GloryRP.LT – FiveM Serveris Lietuvoje">
+<meta name="twitter:description" content="Didžiausias lietuviškas FiveM roleplay serveris. Prisijunk dabar!">
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "GloryRP.LT",
+  "alternateName": "Glory RP Lietuva",
+  "url": "https://gloryrp.lt",
+  "logo": "https://gloryrp.lt/logo.png",
+  "description": "Didžiausias FiveM roleplay serveris Lietuvoje.",
+  "sameAs": [
+    "https://discord.gg/Eq7s8jf74R",
+    "https://www.tiktok.com/@gloryrp"
+  ],
+  "address": {"@type": "PostalAddress", "addressCountry": "LT"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "GloryRP.LT",
+  "url": "https://gloryrp.lt",
+  "inLanguage": "lt-LT",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://gloryrp.lt/parduotuve?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<style>
+  :root {
+    --bg: #080c18;
+    --bg-secondary: #0d1224;
+    --bg-card: #111729;
+    --border: rgba(255,255,255,0.08);
+    --text: #e8eaf2;
+    --text-secondary: #9ba3b7;
+    --text-muted: #6b7180;
+    --blue: #3b82f6;
+    --blue-light: #60a5fa;
+    --purple: #8b5cf6;
+    --green: #4ade80;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 8px;
+    background: var(--blue); color: #fff; padding: 8px 14px; border-radius: 6px;
+    z-index: 9999;
+  }
+  .skip-link:focus { left: 8px; }
+
+  .ann-bar {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    color: #fff; text-align: center; padding: 10px 16px; font-size: 13px; font-weight: 500;
+  }
+  .ann-bar a { font-weight: 700; text-decoration: underline; }
+
+  nav {
+    position: sticky; top: 0; z-index: 150;
+    background: rgba(8, 12, 24, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; gap: 24px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 20px;
+  }
+  .logo .dot { color: var(--blue); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--text-secondary);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { display: flex; gap: 8px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .2s, border-color .2s;
+    line-height: 1; white-space: nowrap;
+  }
+  .btn-sm { padding: 8px 14px; font-size: 13px; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: #fff;
+  }
+  .btn-dark {
+    background: var(--bg-card); color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-dark:hover { border-color: rgba(255,255,255,0.18); }
+  .btn-discord { background: #5865F2; color: #fff; }
+  .btn-discord:hover { background: #4752c4; }
+
+  .hero {
+    min-height: 88vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 24px; position: relative; overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(8,12,24,.55) 0%, rgba(8,12,24,.92) 70%, var(--bg) 100%),
+      radial-gradient(ellipse at top, rgba(59,130,246,0.18), transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(139,92,246,0.12), transparent 60%),
+      var(--bg);
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+    background-size: 60px 60px; pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 820px; }
+  .eyebrow {
+    color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;
+    font-weight: 500; letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5.4vw, 60px); font-weight: 900;
+    line-height: 1.1; margin-bottom: 24px; letter-spacing: -1.5px;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(90deg, var(--blue-light), var(--purple));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.lead {
+    color: var(--text-secondary); font-size: 17px; max-width: 620px; margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px;
+  }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 6px var(--green); animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  }
+  .stat-num {
+    font-size: clamp(28px, 4vw, 38px); font-weight: 900; letter-spacing: -1px;
+  }
+  .stat-label { color: var(--text-secondary); font-size: 13px; margin-top: 4px; }
+
+  section.block { padding: 80px 0; }
+  section.alt { background: var(--bg-secondary); }
+  .section-title {
+    font-size: clamp(26px, 3.6vw, 36px); font-weight: 800;
+    text-align: center; margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .section-subtitle {
+    text-align: center; color: var(--text-secondary); font-size: 15px;
+    max-width: 640px; margin: 0 auto 48px; line-height: 1.7;
+  }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px; transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: rgba(59,130,246,0.3); transform: translateY(-2px); }
+  .icon-circle {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px; font-size: 26px;
+  }
+  .card h3 { font-weight: 700; margin-bottom: 10px; font-size: 17px; }
+  .card p { color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+
+  .feat-row {
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+  .feat-row .icon-circle {
+    width: 44px; height: 44px; border-radius: 10px; font-size: 20px;
+    flex-shrink: 0; margin-bottom: 0;
+  }
+  .feat-row h3 { font-size: 15px; margin-bottom: 6px; }
+
+  .stars { color: #fbbf24; letter-spacing: 2px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+  }
+  .review-meta {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .review-meta .name { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .review-meta .role { color: var(--blue); font-size: 12px; }
+
+  .cta-band {
+    background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(139,92,246,0.15));
+    border: 1px solid rgba(59,130,246,0.25); border-radius: 20px;
+    padding: 48px; text-align: center;
+  }
+  .cta-band h2 {
+    font-size: clamp(24px, 3.4vw, 34px); font-weight: 800;
+    margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .cta-band p { color: var(--text-secondary); margin-bottom: 24px; }
+
+  details.faq {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 22px; margin-bottom: 12px;
+    transition: border-color .2s;
+  }
+  details.faq[open] { border-color: rgba(59,130,246,0.35); }
+  details.faq summary {
+    cursor: pointer; font-weight: 600; font-size: 15px;
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: '+'; font-size: 22px; color: var(--blue); font-weight: 400;
+  }
+  details.faq[open] summary::after { content: '−'; }
+  details.faq p {
+    color: var(--text-secondary); font-size: 14px; line-height: 1.7;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+  }
+
+  footer {
+    background: var(--bg-secondary); border-top: 1px solid var(--border);
+    padding: 64px 0 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; margin-bottom: 48px;
+  }
+  .footer-grid h4 {
+    font-weight: 700; margin-bottom: 16px; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-secondary);
+  }
+  .footer-links a {
+    display: block; color: var(--text-secondary); font-size: 14px;
+    margin-bottom: 10px; transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--blue-light); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 24px;
+    text-align: center; color: var(--text-muted); font-size: 13px;
+  }
+  .social { display: flex; gap: 12px; margin-top: 18px; }
+  .social a {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary); transition: color .2s, border-color .2s;
+  }
+  .social a:hover { color: var(--blue-light); border-color: rgba(59,130,246,0.4); }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .cta-band { padding: 32px 24px; }
+  }
+
+  .fade-in { animation: fadeIn .8s ease-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Praleisti į turinį</a>
+
+<div class="ann-bar">
+  Svetainė paleista! <a href="/parduotuve">Apsilankyk parduotuvėje →</a>
+</div>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="/" class="logo" aria-label="GloryRP.LT pagrindinis">
+      <span style="display:inline-flex;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--purple));align-items:center;justify-content:center;font-weight:900;">G</span>
+      <span>GloryRP<span class="dot">.lt</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#apie-mus">Apie mus</a>
+      <a href="#renginiai">Renginiai</a>
+      <a href="#zinynas">Žinynas</a>
+      <a href="/parduotuve">Parduotuvė</a>
+      <a href="#duk">DUK</a>
+    </div>
+    <div class="nav-cta">
+      <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noopener" class="btn btn-discord btn-sm">Discord</a>
+      <a href="https://cfx.re/join/6aaer7" class="btn btn-primary btn-sm">Žaisti →</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-inner fade-in">
+    <p class="eyebrow">Kodėl GloryRP.LT yra didžiausias projektas Lietuvoje?</p>
+    <h1>Lietuvos <span class="grad">FiveM</span> roleplay serveris<br>kuris jungia tūkstančius žaidėjų</h1>
+    <p class="lead">Unikalūs scriptai, draugiška bendruomenė, reguliarūs renginiai ir 24/7 administracija. Kurk savo istoriją Los Santose – lietuviškai.</p>
+    <div class="hero-actions">
+      <span class="live-pill">
+        <span class="live-dot"></span>
+        <strong style="color: var(--text);">89 / 200</strong> žaidėjų prisijungę
+      </span>
+      <a href="https://cfx.re/join/6aaer7" class="btn btn-primary">Prisijungti prie serverio →</a>
+      <a href="/parduotuve" class="btn btn-dark">Parduotuvė</a>
+    </div>
+    <div class="stats">
+      <div><div class="stat-num">4 500</div><div class="stat-label">Registruoti žaidėjai</div></div>
+      <div><div class="stat-num">216</div><div class="stat-label">Žaidėjų rekordas</div></div>
+      <div><div class="stat-num">3 000</div><div class="stat-label">Discord narių</div></div>
+      <div><div class="stat-num">100+</div><div class="stat-label">Žaidėjų kasdien</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="apie-mus" class="block alt">
+  <div class="container">
+    <h2 class="section-title">Apie mus</h2>
+    <p class="section-subtitle">Esame didžiausias Lietuvos FiveM serveris. Kuriame patirtį, kuria dalintis norisi su draugais.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-circle">📦</div>
+        <h3>Sukurtas žaidėjų</h3>
+        <p>Serveris kuriamas kartu su bendruomene. Įsiklausome į jūsų idėjas bei nuomonę ir įgyvendiname tai, kas svarbu.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle">⚙️</div>
+        <h3>Unikalios sistemos</h3>
+        <p>Specialiai kurti scriptai – nuo verslų iki transporto. Nuolatiniai atnaujinimai pagal žaidėjų poreikius.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle">👥</div>
+        <h3>Draugiška bendruomenė</h3>
+        <p>Šiltas naujokų sutikimas, aktyvi administracija, kokybiškas roleplay ir be drama – tik smagus žaidimas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="zinynas" class="block">
+  <div class="container">
+    <h2 class="section-title">Kaip pradėti žaisti?</h2>
+    <p class="section-subtitle">Prisijungti prie GloryRP.LT yra paprasta. Atlik tris žingsnius ir jau šiandien būsi Los Santose.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-circle">⬇️</div>
+        <h3>1. Atsisiųsk GTA V</h3>
+        <p>Įsigyk ir įsidiek GTA V iš Steam, Epic Games arba Rockstar Game Launcher.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle">🖥️</div>
+        <h3>2. Įsidiek FiveM</h3>
+        <p>Atsisiųsk FiveM klientą iš oficialaus puslapio <a href="https://fivem.net" target="_blank" rel="noopener" style="color:var(--blue-light)">fivem.net</a>.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle">🎮</div>
+        <h3>3. Prisijunk</h3>
+        <p>FiveM kliente įvesk <code style="background:var(--bg);padding:2px 6px;border-radius:4px;">cfx.re/join/6aaer7</code> arba ieškok „GloryRP".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="container">
+    <h2 class="section-title">Serverio ypatybės</h2>
+    <p class="section-subtitle">Atskleisk unikalias GloryRP.LT savybes, kurios kuria išskirtinę roleplay patirtį.</p>
+    <div class="grid-2">
+      <div class="card feat-row">
+        <div class="icon-circle">🚗</div>
+        <div>
+          <h3>Unikalūs automobiliai</h3>
+          <p>Šimtai specialiai parinktų ir optimizuotų transporto priemonių – nuo įprastų iki prabangių superautomobilių su realistiška fizika.</p>
+        </div>
+      </div>
+      <div class="card feat-row">
+        <div class="icon-circle">⭐</div>
+        <div>
+          <h3>Renginiai</h3>
+          <p>Reguliariai organizuojami renginiai: lenktynės, roleplay iššūkiai, akcijos ir prizai bendruomenei.</p>
+        </div>
+      </div>
+      <div class="card feat-row">
+        <div class="icon-circle">💼</div>
+        <div>
+          <h3>Verslai ir darbai</h3>
+          <p>Daugybė legalių ir nelegalių darbų, savi verslai, ekonomika, kuri atlygina už aktyvumą.</p>
+        </div>
+      </div>
+      <div class="card feat-row">
+        <div class="icon-circle">🏠</div>
+        <div>
+          <h3>Nekilnojamas turtas</h3>
+          <p>Pirk butus, namus, vilas. Įsirenk savo erdvę ir kvietk draugus į vakarėlius.</p>
+        </div>
+      </div>
+      <div class="card feat-row">
+        <div class="icon-circle">🛡️</div>
+        <div>
+          <h3>24/7 administracija</h3>
+          <p>Aktyvūs administratoriai padės bet kuriuo metu. Discord ticketų sistema – atsakymai per minutes.</p>
+        </div>
+      </div>
+      <div class="card feat-row">
+        <div class="icon-circle">🌍</div>
+        <div>
+          <h3>Išplėstas žemėlapis</h3>
+          <p>Išplėstas Los Santos su papildomomis vietomis, interjerais ir slaptomis lokacijomis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="renginiai" class="block">
+  <div class="container">
+    <h2 class="section-title">Renginiai ir bendruomenė</h2>
+    <p class="section-subtitle">GloryRP.LT gyvena ne vien serverio gyvenimu – Discord'e, TikTok'e ir miesto gatvėse kasdien vyksta kažkas naujo.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-circle">🏁</div>
+        <h3>Savaitės lenktynės</h3>
+        <p>Kiekvieną savaitgalį – legalios ir nelegalios lenktynės su prizų fondais.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle">🎤</div>
+        <h3>RP iššūkiai</h3>
+        <p>Detektyvinės istorijos, didelės operacijos, viso miesto įvykiai – istorija, kurią kuriame kartu.</p>
+      </div>
+      <div class="card">
+        <div class="icon-circle">🎁</div>
+        <h3>Apdovanojimai</h3>
+        <p>Aktyviausi žaidėjai gauna unikalius prizus, parduotuvės nuolaidas ir VIP statusą.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="container">
+    <h2 class="section-title">Ką sako mūsų žaidėjai</h2>
+    <p class="section-subtitle">Tikri atsiliepimai iš GloryRP.LT bendruomenės narių.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="stars" style="margin-bottom: 12px;">★★★★★</div>
+        <p style="margin-bottom: 20px;">„Geriausias lietuviškas FiveM serveris kuriame esu žaidęs. Administracija – dievai, žaidėjai – kaip šeima."</p>
+        <div class="review-meta">
+          <div class="avatar">T</div>
+          <div>
+            <div class="name">Tomas</div>
+            <div class="role">Mechanikas</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stars" style="margin-bottom: 12px;">★★★★★</div>
+        <p style="margin-bottom: 20px;">„Pagaliau radau miestą, kuriame galima ramiai roleplayinti. Rekomenduoju visiems, kas ieško kokybės."</p>
+        <div class="review-meta">
+          <div class="avatar">M</div>
+          <div>
+            <div class="name">Mantas</div>
+            <div class="role">Verslininkas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <div class="cta-band">
+      <h2>Pasiruošęs prisijungti?</h2>
+      <p>Tūkstančiai žaidėjų jau yra Los Santose. Tavo istorija laukia.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://cfx.re/join/6aaer7" class="btn btn-primary">Prisijungti prie serverio →</a>
+        <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noopener" class="btn btn-discord">Discord serveris</a>
+        <a href="/parduotuve" class="btn btn-dark">Parduotuvė</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="duk" class="block alt">
+  <div class="container" style="max-width:820px;">
+    <h2 class="section-title">Dažniausiai užduodami klausimai</h2>
+    <p class="section-subtitle">Atsakymai į tai, ko dažniausiai klausia nauji žaidėjai.</p>
+
+    <details class="faq" open>
+      <summary>Ar GloryRP.LT yra nemokamas?</summary>
+      <p>Taip, prisijungti ir žaisti – visiškai nemokama. Parduotuvėje yra papildomų daiktų, kurie pagreitina žaidimo eigą, tačiau jie nėra būtini.</p>
+    </details>
+    <details class="faq">
+      <summary>Kokio amžiaus reikia, kad galėčiau žaisti?</summary>
+      <p>Rekomenduojamas amžius – nuo 16 metų. Bendruomenė draugiška visiems, bet roleplay reikalauja brandumo.</p>
+    </details>
+    <details class="faq">
+      <summary>Ar reikia mokėti angliškai?</summary>
+      <p>Ne. Visa bendruomenė kalba lietuviškai – tiek serveryje, tiek Discord'e.</p>
+    </details>
+    <details class="faq">
+      <summary>Kaip nusipirkti daiktų parduotuvėje?</summary>
+      <p>Eik į <a href="/parduotuve" style="color:var(--blue-light)">parduotuvę</a>, pasirink norimą daiktą, pridėk į krepšelį ir užbaik užsakymą. Pristatymas – momentinis.</p>
+    </details>
+    <details class="faq">
+      <summary>Kur kreiptis kilus problemai?</summary>
+      <p>Mūsų <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noopener" style="color:var(--blue-light)">Discord</a> ticketų sistema – greičiausias kelias. Administracija atsako 24/7.</p>
+    </details>
+    <details class="faq">
+      <summary>Kokie kompiuterio reikalavimai?</summary>
+      <p>Tie patys, kaip ir GTA V. Jei tau veikia GTA V – veiks ir FiveM su GloryRP.LT.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom: 16px;">
+          <span style="display:inline-flex;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--purple));align-items:center;justify-content:center;font-weight:900;">G</span>
+          <span>GloryRP<span class="dot">.lt</span></span>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.7; max-width: 360px;">
+          Didžiausias FiveM roleplay serveris Lietuvoje. Kurk savo istoriją Los Santose kartu su tūkstančiais lietuvių.
+        </p>
+        <div class="social">
+          <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noopener" aria-label="Discord">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@gloryrp" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+          </a>
+          <a href="https://cfx.re/join/6aaer7" aria-label="FiveM serveris">FiveM</a>
+        </div>
+      </div>
+      <div>
+        <h4>Navigacija</h4>
+        <div class="footer-links">
+          <a href="/">Pagrindinis</a>
+          <a href="#apie-mus">Apie mus</a>
+          <a href="#renginiai">Renginiai</a>
+          <a href="#zinynas">Žinynas</a>
+          <a href="/parduotuve">Parduotuvė</a>
+          <a href="#duk">DUK</a>
+        </div>
+      </div>
+      <div>
+        <h4>Bendruomenė</h4>
+        <div class="footer-links">
+          <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noopener">Discord serveris</a>
+          <a href="https://www.tiktok.com/@gloryrp" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://cfx.re/join/6aaer7">Prisijungti prie serverio</a>
+          <a href="/parduotuve#duk">Pirkimo taisyklės</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 GloryRP.LT. Visos teisės saugomos. Nesusijęs su Take-Two Interactive ar Rockstar Games.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
