@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GloryRP.LT - Augintinių Parduotuvė</title>
+<meta name="description" content="GloryRP.LT augintinių parduotuvė - įsigyk savo svajonių augintinį FiveM serveryje. Šunys, katės, žirgai ir kiti gyvūnai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080c18;
+    --bg-primary:#080c18;
+    --bg-secondary:#0d1324;
+    --bg-card:#111830;
+    --border:rgba(255,255,255,.08);
+    --text:#e6edff;
+    --text-secondary:#8b94ad;
+    --text-muted:#5b6479;
+    --blue:#3b82f6;
+    --blue-light:#60a5fa;
+    --purple:#8b5cf6;
+    --green:#4ade80;
+    --yellow:#fbbf24;
+    --red:#ef4444;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* Top bar */
+  .ann-bar{
+    background:linear-gradient(90deg,#1e3a8a 0%,#3b82f6 50%,#1e3a8a 100%);
+    padding:9px 24px;
+    text-align:center;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.2px;
+    color:#fff;
+  }
+  .ann-bar a{font-weight:700;text-decoration:underline}
+
+  /* Nav */
+  nav{
+    position:sticky;top:42px;z-index:150;
+    background:rgba(8,12,24,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;gap:24px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+  .logo .badge{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:18px;color:#fff;
+    box-shadow:0 8px 24px rgba(59,130,246,.35);
+  }
+  .nav-links{display:flex;gap:32px;align-items:center}
+  .nav-links a{
+    font-size:14px;font-weight:500;color:var(--text-secondary);
+    transition:color .2s;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--text)}
+  .nav-actions{display:flex;gap:8px;align-items:center}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    gap:8px;
+    padding:11px 20px;
+    border-radius:10px;
+    font-weight:600;font-size:14px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease,background .2s,border-color .2s,box-shadow .2s;
+    white-space:nowrap;
+  }
+  .btn-sm{padding:8px 14px;font-size:13px}
+  .btn-primary{
+    background:var(--blue);color:#fff;
+    box-shadow:0 8px 24px -8px rgba(59,130,246,.6);
+  }
+  .btn-primary:hover{background:var(--blue-light);transform:translateY(-1px)}
+  .btn-dark{
+    background:rgba(255,255,255,.05);color:var(--text);
+    border-color:var(--border);
+  }
+  .btn-dark:hover{background:rgba(255,255,255,.08)}
+  .btn-discord{
+    background:#5865F2;color:#fff;
+  }
+  .btn-discord:hover{background:#4752c4;transform:translateY(-1px)}
+  .btn-outline{
+    background:transparent;border-color:var(--border);color:var(--text);
+  }
+  .btn-outline:hover{border-color:var(--blue);color:var(--blue-light)}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:90px 24px 70px;
+    background:
+      radial-gradient(60% 60% at 50% 0%,rgba(59,130,246,.18) 0%,transparent 60%),
+      radial-gradient(40% 40% at 80% 80%,rgba(139,92,246,.16) 0%,transparent 60%),
+      linear-gradient(180deg,rgba(8,12,24,.55) 0%,var(--bg) 100%);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(59,130,246,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(59,130,246,.05) 1px,transparent 1px);
+    background-size:60px 60px;
+    pointer-events:none;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 40%,transparent 100%);
+  }
+  .hero-inner{
+    position:relative;z-index:1;
+    max-width:820px;margin:0 auto;text-align:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;
+    background:rgba(59,130,246,.1);
+    border:1px solid rgba(59,130,246,.25);
+    border-radius:999px;
+    font-size:12px;font-weight:600;
+    color:var(--blue-light);
+    text-transform:uppercase;letter-spacing:.6px;
+    margin-bottom:20px;
+  }
+  .eyebrow .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 8px var(--green);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  h1.hero-title{
+    font-size:clamp(32px,5.5vw,58px);
+    font-weight:900;line-height:1.1;
+    letter-spacing:-1.5px;
+    margin:0 0 22px;
+  }
+  h1.hero-title .grad{
+    background:linear-gradient(135deg,var(--blue) 0%,var(--purple) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero-sub{
+    color:var(--text-secondary);
+    font-size:17px;line-height:1.7;
+    max-width:620px;margin:0 auto 36px;
+  }
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:24px;max-width:640px;margin:0 auto;
+  }
+  .stat{text-align:center}
+  .stat-num{font-size:30px;font-weight:900;letter-spacing:-1px}
+  .stat-lbl{color:var(--text-secondary);font-size:12px;margin-top:2px}
+
+  /* Section */
+  section.block{padding:80px 0}
+  section.alt{background:var(--bg-secondary)}
+  .section-head{text-align:center;margin-bottom:48px}
+  .section-title{
+    font-size:clamp(26px,3.5vw,40px);
+    font-weight:800;letter-spacing:-1px;
+    margin:0 0 14px;
+  }
+  .section-sub{
+    color:var(--text-secondary);
+    max-width:620px;margin:0 auto;
+    font-size:15px;
+  }
+
+  /* Filters */
+  .filters{
+    display:flex;flex-wrap:wrap;gap:8px;
+    justify-content:center;margin-bottom:36px;
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 16px;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
+    border-radius:999px;
+    font-size:13px;font-weight:600;
+    color:var(--text-secondary);
+    cursor:pointer;
+    transition:all .2s;
+    user-select:none;
+  }
+  .chip:hover{color:var(--text);border-color:rgba(255,255,255,.18)}
+  .chip.active{
+    background:rgba(59,130,246,.15);
+    border-color:rgba(59,130,246,.5);
+    color:var(--blue-light);
+  }
+
+  /* Pet grid */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:20px;
+  }
+  .pet-card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    transition:transform .25s ease,border-color .25s,box-shadow .25s;
+    display:flex;flex-direction:column;
+  }
+  .pet-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(59,130,246,.4);
+    box-shadow:0 24px 48px -16px rgba(0,0,0,.6),0 0 0 1px rgba(59,130,246,.15);
+  }
+  .pet-img{
+    aspect-ratio:4/3;
+    background:linear-gradient(135deg,#1e293b,#0f172a);
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .pet-img .emoji{
+    font-size:88px;line-height:1;
+    filter:drop-shadow(0 12px 24px rgba(0,0,0,.5));
+    transition:transform .4s ease;
+  }
+  .pet-card:hover .pet-img .emoji{transform:scale(1.08) rotate(-3deg)}
+  .pet-tag{
+    position:absolute;top:12px;left:12px;
+    padding:5px 10px;border-radius:6px;
+    font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.5px;
+    background:rgba(8,12,24,.8);
+    backdrop-filter:blur(6px);
+    color:var(--text);
+    border:1px solid var(--border);
+  }
+  .pet-tag.new{background:rgba(74,222,128,.18);border-color:rgba(74,222,128,.4);color:var(--green)}
+  .pet-tag.hot{background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.4);color:#fca5a5}
+  .pet-tag.sale{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.4);color:var(--yellow)}
+  .pet-body{padding:20px;display:flex;flex-direction:column;flex:1}
+  .pet-cat{
+    color:var(--blue-light);
+    font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.6px;
+    margin-bottom:6px;
+  }
+  .pet-name{font-size:18px;font-weight:800;margin:0 0 8px;letter-spacing:-.3px}
+  .pet-desc{
+    color:var(--text-secondary);
+    font-size:13px;line-height:1.6;
+    margin:0 0 16px;
+    flex:1;
+  }
+  .pet-meta{
+    display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;
+  }
+  .meta{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;color:var(--text-muted);
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--border);
+    padding:4px 8px;border-radius:6px;
+  }
+  .pet-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:16px;border-top:1px solid var(--border);
+    gap:12px;
+  }
+  .price{display:flex;flex-direction:column;line-height:1.1}
+  .price .now{font-size:20px;font-weight:900;color:var(--text)}
+  .price .was{font-size:12px;color:var(--text-muted);text-decoration:line-through}
+
+  /* Steps */
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .step{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:28px;
+    position:relative;
+  }
+  .step-num{
+    position:absolute;top:-12px;left:24px;
+    width:32px;height:32px;border-radius:8px;
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:14px;color:#fff;
+  }
+  .step h3{margin:14px 0 8px;font-size:16px;font-weight:800}
+  .step p{margin:0;color:var(--text-secondary);font-size:14px;line-height:1.7}
+
+  /* CTA */
+  .cta-box{
+    background:
+      radial-gradient(80% 80% at 50% 0%,rgba(59,130,246,.18) 0%,transparent 60%),
+      var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:48px 32px;
+    text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .cta-box h2{font-size:clamp(24px,3vw,34px);font-weight:900;margin:0 0 12px;letter-spacing:-.8px}
+  .cta-box p{color:var(--text-secondary);max-width:520px;margin:0 auto 24px;font-size:15px}
+
+  /* Footer */
+  footer{
+    background:var(--bg-secondary);
+    border-top:1px solid var(--border);
+    padding:48px 0 24px;
+    margin-top:40px;
+  }
+  .foot-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;
+    margin-bottom:32px;
+  }
+  .foot-grid h4{
+    font-size:13px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.6px;
+    color:var(--text-secondary);
+    margin:0 0 16px;
+  }
+  .foot-grid a{
+    display:block;color:var(--text-secondary);
+    font-size:14px;margin-bottom:10px;
+    transition:color .2s;
+  }
+  .foot-grid a:hover{color:var(--text)}
+  .foot-bot{
+    border-top:1px solid var(--border);
+    padding-top:20px;text-align:center;
+    color:var(--text-muted);font-size:13px;
+  }
+  .foot-socials{display:flex;gap:10px;margin-top:16px}
+  .icon-btn{
+    width:36px;height:36px;border-radius:8px;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--text-secondary);
+    transition:all .2s;
+  }
+  .icon-btn:hover{color:var(--text);border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+
+  /* Modal */
+  .modal-bg{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(0,0,0,.7);
+    backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;
+    padding:24px;
+  }
+  .modal-bg.open{display:flex}
+  .modal{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    width:100%;max-width:460px;
+    padding:32px;
+    position:relative;
+    animation:slideIn .25s ease;
+  }
+  @keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .modal-close{
+    position:absolute;top:14px;right:14px;
+    width:32px;height:32px;border-radius:8px;
+    background:rgba(255,255,255,.05);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:var(--text-secondary);
+  }
+  .modal-close:hover{color:var(--text)}
+  .modal-emoji{
+    width:80px;height:80px;border-radius:16px;
+    background:linear-gradient(135deg,#1e293b,#0f172a);
+    display:flex;align-items:center;justify-content:center;
+    font-size:48px;margin:0 auto 16px;
+    border:1px solid var(--border);
+  }
+  .modal h3{text-align:center;margin:0 0 6px;font-size:22px;font-weight:900}
+  .modal .sub{text-align:center;color:var(--blue-light);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:18px}
+  .modal-info{
+    background:rgba(255,255,255,.03);border:1px solid var(--border);
+    border-radius:10px;padding:14px;margin-bottom:18px;
+    color:var(--text-secondary);font-size:13px;line-height:1.7;
+  }
+  .row{display:flex;justify-content:space-between;align-items:center;margin:6px 0;font-size:13px}
+  .row span:first-child{color:var(--text-muted)}
+  .row span:last-child{color:var(--text);font-weight:600}
+  .modal-actions{display:flex;gap:10px}
+  .modal-actions .btn{flex:1}
+
+  /* Responsive */
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:32px}
+    .ann-bar{font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="ann-bar">
+  Augintinių parduotuvė atidaryta!
+  <a href="#augintiniai">Pažiūrėk visus augintinius →</a>
+</div>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="/" class="logo">
+      <span class="badge">G</span>
+      <span>GloryRP<span style="color:var(--blue)">.lt</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/Glory.RP.LT.html">Pagrindinis</a>
+      <a href="#augintiniai" class="active">Augintiniai</a>
+      <a href="#kategorijos">Kategorijos</a>
+      <a href="#kaip-pirkti">Kaip pirkti</a>
+      <a href="#duk">D.U.K.</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noreferrer" class="btn btn-discord btn-sm">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+        Discord
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span> Parduotuvė online · Pristatymas iš karto</div>
+    <h1 class="hero-title">
+      Susirask savo ištikimą <span class="grad">augintinį</span> GloryRP mieste.
+    </h1>
+    <p class="hero-sub">
+      Pasirinkite iš plataus šunų, kačių, žirgų ir egzotinių gyvūnų pasirinkimo. Visi augintiniai pristatomi tiesiai į jūsų personažo namus per kelias minutes po pirkimo.
+    </p>
+    <div class="hero-cta">
+      <a href="#augintiniai" class="btn btn-primary">
+        Žiūrėti augintinius
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#kaip-pirkti" class="btn btn-outline">Kaip pirkti?</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" style="color:var(--blue-light)">24+</div><div class="stat-lbl">Augintinių rūšių</div></div>
+      <div class="stat"><div class="stat-num">1&nbsp;200+</div><div class="stat-lbl">Laimingų savininkų</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-lbl">Pagalba Discord</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Saugus pirkimas</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="kategorijos">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Naršykite pagal kategoriją</h2>
+      <p class="section-sub">Kiekvienas augintinis turi savo unikalias savybes – pasirink tinkamiausią pagal savo personažo gyvenimo būdą.</p>
+    </div>
+    <div class="filters" id="filters">
+      <div class="chip active" data-cat="all">🐾 Visi</div>
+      <div class="chip" data-cat="sunys">🐶 Šunys</div>
+      <div class="chip" data-cat="kates">🐱 Katės</div>
+      <div class="chip" data-cat="zirgai">🐴 Žirgai</div>
+      <div class="chip" data-cat="egzotika">🦜 Egzotika</div>
+      <div class="chip" data-cat="ukio">🐔 Ūkio gyvūnai</div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="augintiniai" style="padding-top:0">
+  <div class="container">
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="block" id="kaip-pirkti">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Kaip įsigyti augintinį?</h2>
+      <p class="section-sub">Procesas paprastas – mažiau nei 5 minutės nuo pasirinkimo iki pirmosios pažaidynės su nauju draugu.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Pasirink augintinį</h3>
+        <p>Naršyk parduotuvę, peržiūrėk kiekvieno augintinio savybes ir kainas. Kiekvienas augintinis turi unikalų charakterį ir gebėjimus.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Spausk „Pirkti“</h3>
+        <p>Paspaudus mygtuką būsi nukreiptas į mūsų Discord serverį, kur galėsi atlikti saugų mokėjimą per administraciją.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Mėgaukis žaidimu</h3>
+        <p>Augintinis bus pristatytas į tavo personažo namus per kelias minutes. Galėsi jį maitinti, vedžioti ir kartu keliauti po Los Santos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="duk">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Dažniausiai užduodami klausimai</h2>
+      <p class="section-sub">Atsakymai į populiariausius klausimus apie augintinių parduotuvę.</p>
+    </div>
+    <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
+      <details class="step" style="cursor:pointer">
+        <summary style="font-weight:700;font-size:15px;list-style:none">Ar augintinis lieka po atsijungimo?</summary>
+        <p>Taip, visi įsigyti augintiniai išsaugomi tavo personažo paskyroje ir niekada nepradingsta net atsijungus nuo serverio.</p>
+      </details>
+      <details class="step" style="cursor:pointer">
+        <summary style="font-weight:700;font-size:15px;list-style:none">Kaip maitinti ir prižiūrėti augintinį?</summary>
+        <p>Mieste rasi specialius augintinių prekių parduotuves, kuriose galėsi įsigyti maistą, žaislus ir aksesuarus. Augintiniai automatiškai praneša, kada reikia maisto ar žaidimo.</p>
+      </details>
+      <details class="step" style="cursor:pointer">
+        <summary style="font-weight:700;font-size:15px;list-style:none">Ar galiu turėti kelis augintinius?</summary>
+        <p>Taip! Vienas personažas gali turėti iki 5 augintinių vienu metu. Jie visi gyvens tavo namuose arba ūkyje.</p>
+      </details>
+      <details class="step" style="cursor:pointer">
+        <summary style="font-weight:700;font-size:15px;list-style:none">Ar augintinius galima parduoti kitam žaidėjui?</summary>
+        <p>Taip, augintinius galima keisti ar parduoti kitiems žaidėjams per oficialią mainų sistemą serveryje.</p>
+      </details>
+      <details class="step" style="cursor:pointer">
+        <summary style="font-weight:700;font-size:15px;list-style:none">Kokios mokėjimo priemonės priimamos?</summary>
+        <p>Priimame banko pavedimus, Paysera, PayPal ir kriptovaliutas. Visi mokėjimai apdorojami administracijos per Discord.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Turi klausimų? Ateik į Discord</h2>
+      <p>Mūsų administracija pasirengusi padėti 24/7 – patarsime renkantis augintinį ir atsakysime į visus klausimus.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noreferrer" class="btn btn-discord">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+          Prisijunk prie Discord
+        </a>
+        <a href="https://cfx.re/join/6aaer7" class="btn btn-outline">Prisijungti prie serverio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px">
+          <span class="badge">G</span>
+          <span>GloryRP<span style="color:var(--blue)">.lt</span></span>
+        </div>
+        <p style="color:var(--text-secondary);font-size:14px;line-height:1.8;max-width:340px;margin:0">
+          Didžiausia FiveM roleplay bendruomenė Lietuvoje. Augintinių parduotuvė – dalis nuolat plečiamo serverio funkcijų rinkinio.
+        </p>
+        <div class="foot-socials">
+          <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noreferrer" class="icon-btn" aria-label="Discord">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer" class="icon-btn" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Parduotuvė</h4>
+        <a href="#augintiniai">Visi augintiniai</a>
+        <a href="#kategorijos">Kategorijos</a>
+        <a href="#kaip-pirkti">Kaip pirkti</a>
+        <a href="#duk">D.U.K.</a>
+      </div>
+      <div>
+        <h4>Bendruomenė</h4>
+        <a href="/Glory.RP.LT.html">Pagrindinis puslapis</a>
+        <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noreferrer">Discord</a>
+        <a href="https://cfx.re/join/6aaer7">FiveM serveris</a>
+      </div>
+    </div>
+    <div class="foot-bot">© 2026 GloryRP.LT — Visos teisės saugomos.</div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <div class="modal-close" id="modalClose" aria-label="Uždaryti">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </div>
+    <div class="modal-emoji" id="mEmoji"></div>
+    <h3 id="mName"></h3>
+    <div class="sub" id="mCat"></div>
+    <p style="text-align:center;color:var(--text-secondary);font-size:14px;margin:0 0 18px" id="mDesc"></p>
+    <div class="modal-info">
+      <div class="row"><span>Lygis</span><span id="mLevel"></span></div>
+      <div class="row"><span>Charakteris</span><span id="mTrait"></span></div>
+      <div class="row"><span>Pristatymas</span><span style="color:var(--green)">Iš karto</span></div>
+      <div class="row" style="border-top:1px solid var(--border);padding-top:10px;margin-top:10px"><span>Kaina</span><span id="mPrice" style="font-size:18px;color:var(--blue-light);font-weight:900"></span></div>
+    </div>
+    <div class="modal-actions">
+      <a href="https://discord.gg/Eq7s8jf74R" target="_blank" rel="noreferrer" class="btn btn-primary" id="mBuy">Pirkti per Discord</a>
+      <button class="btn btn-dark" id="mCancel">Atšaukti</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PETS = [
+    {id:1,cat:'sunys',name:'Vokiečių aviganis „Reksas“',emoji:'🐕‍🦺',desc:'Ištikimas ir protingas šuo, idealus apsaugai bei kompanionystei. Greitai mokosi komandų.',price:25000,was:30000,tag:'hot',level:'Veislinis',trait:'Drąsus / Lojalus'},
+    {id:2,cat:'sunys',name:'Labradoro retriveris „Maksas“',emoji:'🐶',desc:'Draugiškas ir energingas šuo, puikiai tinka šeimoms su vaikais. Mėgsta ilgus pasivaikščiojimus.',price:18000,tag:'',level:'Standartinis',trait:'Žaismingas / Draugiškas'},
+    {id:3,cat:'sunys',name:'Mažasis pudelis „Lola“',emoji:'🐩',desc:'Elegantiškas ir intelektualus mažasis pudelis. Hipoalerginis, nemeta plaukų.',price:22000,tag:'new',level:'Veislinis',trait:'Inteligentiškas'},
+    {id:4,cat:'kates',name:'Britų katė „Bella“',emoji:'🐱',desc:'Rami ir aristokratiška katė. Mėgsta jaukią aplinką ir saikingą glamonėjimą.',price:15000,tag:'',level:'Veislinis',trait:'Ramus / Nepriklausomas'},
+    {id:5,cat:'kates',name:'Maine Coon „Tigras“',emoji:'🐈',desc:'Didžiausia naminių kačių veislė – švelnusis milžinas su prabangiu kailiu.',price:35000,was:42000,tag:'sale',level:'Premium',trait:'Mielas / Didelis'},
+    {id:6,cat:'kates',name:'Juoda katė „Luna“',emoji:'🐈‍⬛',desc:'Paslaptinga juoda katė, atnešanti laimę savo savininkui. Idealus draugas vakarams.',price:8000,tag:'',level:'Standartinis',trait:'Mistinis / Tylus'},
+    {id:7,cat:'zirgai',name:'Arabų žirgas „Vėjas“',emoji:'🐎',desc:'Greitas ir ištvermingas arabų veislės žirgas. Tobulas iškyloms ir lenktynėms.',price:120000,tag:'hot',level:'Premium',trait:'Greitas / Ištvermingas'},
+    {id:8,cat:'zirgai',name:'Mustangas „Audra“',emoji:'🐴',desc:'Laukinis amerikietiškas mustangas su nepalaužiama dvasia. Tikras laukinių vakarų herojus.',price:85000,tag:'',level:'Standartinis',trait:'Laukinis / Stiprus'},
+    {id:9,cat:'egzotika',name:'Papūga ara „Rio“',emoji:'🦜',desc:'Spalvinga kalbanti papūga – išmoks tavo vardą ir mėgstamiausią frazę.',price:45000,tag:'new',level:'Egzotinis',trait:'Kalbantis / Spalvingas'},
+    {id:10,cat:'egzotika',name:'Iguana „Zeus“',emoji:'🦎',desc:'Egzotiškas atogrąžų roplys. Reikalauja specialaus terariumo, bet labai įdomus stebėti.',price:30000,tag:'',level:'Egzotinis',trait:'Ramus / Egzotiškas'},
+    {id:11,cat:'egzotika',name:'Pingvinas „Pingu“',emoji:'🐧',desc:'Specialus VIP augintinis – mažas pingvinas tavo bute. Reikia šaltinimo sistemos.',price:250000,was:300000,tag:'sale',level:'VIP / Premium',trait:'Unikalus / Žaismingas'},
+    {id:12,cat:'ukio',name:'Vištelė „Pūkutė“',emoji:'🐔',desc:'Deda šviežius kiaušinius kasdien – puikus ūkininkystės pradžios augintinis.',price:5000,tag:'',level:'Pradinis',trait:'Naudingas / Tylus'},
+    {id:13,cat:'ukio',name:'Triušis „Bunis“',emoji:'🐰',desc:'Pūkuotas baltasis triušis – tinka tiek namams, tiek ūkiui. Labai švelnus.',price:7500,tag:'',level:'Standartinis',trait:'Švelnus / Mielas'},
+    {id:14,cat:'ukio',name:'Karvė „Margutė“',emoji:'🐄',desc:'Pieninė karvė tavo ūkiui. Gali pridėti pieno verslui ar duoti šeimai.',price:65000,tag:'',level:'Ūkio',trait:'Naudingas / Didelis'},
+    {id:15,cat:'sunys',name:'Haskis „Sniegas“',emoji:'🐺',desc:'Mėlynų akių sibiro haskis – energingas, draugiškas ir pritaikytas šaltam orui.',price:40000,tag:'hot',level:'Veislinis',trait:'Energingas / Atletiškas'},
+    {id:16,cat:'kates',name:'Persiškas katinas „Šeichas“',emoji:'😺',desc:'Prabangus ilgaplaukis persų katinas – tikras karališkasis kompanionas.',price:55000,tag:'new',level:'Premium',trait:'Aristokratiškas'},
+  ];
+
+  const grid = document.getElementById('grid');
+  const filters = document.getElementById('filters');
+  const modal = document.getElementById('modal');
+  const mEmoji = document.getElementById('mEmoji');
+  const mName = document.getElementById('mName');
+  const mCat = document.getElementById('mCat');
+  const mDesc = document.getElementById('mDesc');
+  const mPrice = document.getElementById('mPrice');
+  const mLevel = document.getElementById('mLevel');
+  const mTrait = document.getElementById('mTrait');
+
+  const CAT_LBL = {sunys:'Šunys',kates:'Katės',zirgai:'Žirgai',egzotika:'Egzotika',ukio:'Ūkio gyvūnai'};
+  const TAG_LBL = {new:'Naujiena',hot:'Populiaru',sale:'Akcija'};
+
+  function fmt(n){return new Intl.NumberFormat('lt-LT').format(n)+' €'}
+
+  function render(cat){
+    grid.innerHTML = '';
+    const list = cat==='all' ? PETS : PETS.filter(p=>p.cat===cat);
+    if(!list.length){
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:48px">Nėra augintinių šioje kategorijoje.</p>';
+      return;
+    }
+    list.forEach(p=>{
+      const el = document.createElement('div');
+      el.className = 'pet-card';
+      el.innerHTML = `
+        <div class="pet-img">
+          ${p.tag ? `<span class="pet-tag ${p.tag}">${TAG_LBL[p.tag]||''}</span>` : ''}
+          <span class="emoji">${p.emoji}</span>
+        </div>
+        <div class="pet-body">
+          <div class="pet-cat">${CAT_LBL[p.cat]}</div>
+          <h3 class="pet-name">${p.name}</h3>
+          <p class="pet-desc">${p.desc}</p>
+          <div class="pet-meta">
+            <span class="meta">⭐ ${p.level}</span>
+            <span class="meta">💚 ${p.trait}</span>
+          </div>
+          <div class="pet-foot">
+            <div class="price">
+              <span class="now">${fmt(p.price)}</span>
+              ${p.was ? `<span class="was">${fmt(p.was)}</span>` : ''}
+            </div>
+            <button class="btn btn-primary btn-sm" data-id="${p.id}">Pirkti</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+    grid.querySelectorAll('button[data-id]').forEach(btn=>{
+      btn.addEventListener('click',()=>openModal(parseInt(btn.dataset.id,10)));
+    });
+  }
+
+  function openModal(id){
+    const p = PETS.find(x=>x.id===id);
+    if(!p) return;
+    mEmoji.textContent = p.emoji;
+    mName.textContent = p.name;
+    mCat.textContent = CAT_LBL[p.cat];
+    mDesc.textContent = p.desc;
+    mPrice.textContent = fmt(p.price);
+    mLevel.textContent = p.level;
+    mTrait.textContent = p.trait;
+    modal.classList.add('open');
+  }
+  function closeModal(){modal.classList.remove('open')}
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  document.getElementById('mCancel').addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+  filters.addEventListener('click',e=>{
+    const chip = e.target.closest('.chip');
+    if(!chip) return;
+    filters.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    render(chip.dataset.cat);
+  });
+
+  render('all');
+</script>
+
+</body>
+</html>
